@@ -27,3 +27,4 @@ E:\VS projects\GamePrototype\obj\Debug\net6.0\refint\GamePrototype.dll
 E:\VS projects\GamePrototype\obj\Debug\net6.0\GamePrototype.pdb
 E:\VS projects\GamePrototype\obj\Debug\net6.0\GamePrototype.genruntimeconfig.cache
 E:\VS projects\GamePrototype\obj\Debug\net6.0\ref\GamePrototype.dll
+E:\VS projects\GamePrototype\obj\Debug\net6.0\GamePrototype.sourcelink.json

@@ -30,16 +30,28 @@ namespace GamePrototype.Units
                 if (items[i] is EconomicItem economicItem) 
                 {
                     UseEconomicItem(economicItem);
+
+                    // Задание 1. При использовании, предметы пропадают
                     Inventory.TryRemove(items[i]);
+                }
+                else if (items[i] is EquipItem equipItem)
+                {
+                    AddItemToInventory(equipItem);
                 }
             }
         }
 
         public override void AddItemToInventory(Item item)
         {
-            if (item is EquipItem equipItem && _equipment.TryAdd(equipItem.Slot, equipItem)) 
+            if (item is EquipItem equipItem) 
             {
-                // Item was equipped
+                // Задание 2. Замена экипировки
+                if (!_equipment.TryAdd(equipItem.Slot, equipItem))
+                {
+                    Console.WriteLine($"Equip item has changed! {_equipment[equipItem.Slot].Name} changed on {equipItem.Name}!");
+                    _equipment[equipItem.Slot] = equipItem;
+                }
+
                 return;
             }
             base.AddItemToInventory(item);
@@ -51,14 +63,36 @@ namespace GamePrototype.Units
             {
                 Health += healthPotion.HealthRestore;
             }
+            // Задание 1. Использование точильного камня
+            else if (economicItem is Grindstone grindstone)
+            {
+                if (_equipment.TryGetValue(EquipSlot.Weapon, out var item) && item is Weapon weapon)
+                {
+                    weapon.Repair(grindstone.RepairDurabilityAmout);
+                }
+            }
         }
 
         protected override uint CalculateAppliedDamage(uint damage)
         {
-            if (_equipment.TryGetValue(EquipSlot.Armour, out var item) && item is Armour armour) 
+            EquipItem item;
+
+            if (_equipment.TryGetValue(EquipSlot.Armour, out item) && item is Armour armour) 
             {
                 damage -= (uint)(damage * (armour.Defence / 100f));
+
+                // Задание 1. Потеря 1 пункта прочности брони
+                armour.ReduceDurability(1);
             }
+
+            if (_equipment.TryGetValue(EquipSlot.Helmet, out item) && item is Armour helmet)
+            {
+                damage -= (uint)(damage * (helmet.Defence / 100f));
+
+                // Задание 1. Потеря 1 пункта прочности брони
+                helmet.ReduceDurability(1);
+            }
+
             return damage;
         }
 

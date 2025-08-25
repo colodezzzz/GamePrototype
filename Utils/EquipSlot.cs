@@ -3,6 +3,8 @@
     public enum EquipSlot
     {
         Weapon,
-        Armour
+        Armour,
+        // Задание 2. Новая экпировка
+        Helmet
     }
 }

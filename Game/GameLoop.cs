@@ -23,10 +23,43 @@ namespace GamePrototype.Game
         private void Initialize()
         {
             Console.WriteLine("Welcome, player!");
-            _dungeon = DungeonBuilder.BuildDungeon();
             Console.WriteLine("Enter your name");
-            _player = UnitFactoryDemo.CreatePlayer(Console.ReadLine());
+            _player = UnitFactory.CreatePlayer(Console.ReadLine());
             Console.WriteLine($"Hello {_player.Name}");
+
+            // Выбор сложности
+            ChooseDifficulty();
+        }
+
+        private void ChooseDifficulty()
+        {
+            Console.WriteLine("Choose difficulty:\n0 - Easy\n1 - Hard");
+
+            while (true)
+            {
+                if (Enum.TryParse<Difficulty>(Console.ReadLine(), out var difficulty))
+                {
+                    DungeonBuilder builder;
+
+                    switch (difficulty)
+                    {
+                        default:
+                        case Difficulty.Easy:
+                            builder = new EasyDungeonBuilder();
+                            break;
+
+                        case Difficulty.Hard:
+                            builder = new HardDungeonBuilder();
+                            break;
+                    }
+
+                    _dungeon = builder.BuildDungeon();
+                }
+                else
+                {
+                    Console.WriteLine("Wrong difficulty!");
+                }
+            }
         }
 
         private void StartGameLoop()
@@ -97,5 +130,11 @@ namespace GamePrototype.Game
 
         
         #endregion
+    }
+
+    public enum Difficulty
+    {
+        Easy,
+        Hard
     }
 }
